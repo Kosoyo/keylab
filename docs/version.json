@@ -1,10 +1,11 @@
 {
-    "version":  "1.0.0",
+    "version":  "1.1.0",
     "date":  "2026-12-07",
-    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.0.0/KeyLab-Setup.exe",
+    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.1.0/KeyLab-Setup.exe",
     "notes":  [
-                  "Première version : éclairage (20 effets), touches HE et Rapid Trigger, remap, macros, profils et taux de rafraîchissement.",
-                  "Installeur sans droits administrateur, avec lancement discret au démarrage.",
-                  "Mises à jour intégrées : un bouton « Mise à jour » apparaît dans l\u0027app quand une nouvelle version sort."
+                  "Détection automatique du clavier au lancement : son modèle s\u0027affiche en haut de l\u0027app.",
+                  "Bouton « Rechercher mon clavier » pour relancer la détection, aussi dans Réglages, sur la pastille d\u0027état et dans le menu de l\u0027icône.",
+                  "Mode compatible pour les autres claviers Akko et MonsGeek : éclairage, profils et taux de rafraîchissement.",
+                  "Si ton clavier est d\u0027une autre marque, KeyLab affiche son nom et indique qu\u0027il n\u0027est pas pris en charge."
               ]
 }

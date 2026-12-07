@@ -121,7 +121,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <p class="lead">KeyLab est une app Windows gratuite pour l'éclairage, les touches à effet Hall, le remap et les macros de ton clavier. Tout est enregistré dans le clavier : ça marche même app fermée.</p>
       <div class="cta">
         <a class="btn" href="https://github.com/Kosoyo/keylab/releases/latest/download/KeyLab-Setup.exe"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v8M3.5 6 7 9.5 10.5 6M1.5 12.5h11"/></svg>Télécharger pour Windows</a>
-        <span class="meta">Version 1.0.0 · 7 décembre 2026 · Windows 10 et 11 · 0,2 Mo</span>
+        <span class="meta">Version 1.1.0 · 7 décembre 2026 · Windows 10 et 11 · 0,2 Mo</span>
       </div>
       <div class="stage"><img class="shot" src="screenshot.png" width="1120" height="940" alt="La fenêtre de KeyLab : le clavier en aperçu, la liste des 20 effets d'éclairage, la roue de couleur et les réglages de luminosité et de vitesse"></div>
     </div>
@@ -201,9 +201,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       </div>
       <div class="card">
         <div>
-          <span class="tag">Compatible</span>
-          <h3>Akko TAC75 HE</h3>
-          <p>KeyLab est fait pour ce clavier branché en USB, en disposition ANSI ou ISO (option dans les réglages). Les autres claviers ne sont pas reconnus pour l'instant.</p>
+          <span class="tag">Détection automatique</span>
+          <h3>Ton clavier, reconnu au lancement</h3>
+          <p>KeyLab détecte tout seul le clavier branché en USB. Sur l'<b>Akko TAC75 HE</b>, tout se règle (ANSI ou ISO). Sur les autres claviers Akko et MonsGeek, le mode compatible gère l'éclairage, les profils et le taux de rafraîchissement. Un clavier d'une autre marque est nommé, mais pas pris en charge.</p>
         </div>
         <ul class="chips"><li>Windows 10</li><li>Windows 11</li><li>Sans compte</li><li>Sans droits admin</li></ul>
       </div>
@@ -226,7 +226,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div class="wrap">
       <h2>Nouveautés</h2>
       <div class="log">
-        <article class="rel"><div><b>1.0.0<span class="new">Nouveau</span></b><time datetime="2026-12-07">7 décembre 2026</time></div><ul><li>Premi&#232;re version : &#233;clairage (20 effets), touches HE et Rapid Trigger, remap, macros, profils et taux de rafra&#238;chissement.</li><li>Installeur sans droits administrateur, avec lancement discret au d&#233;marrage.</li><li>Mises &#224; jour int&#233;gr&#233;es : un bouton &#171; Mise &#224; jour &#187; appara&#238;t dans l&#39;app quand une nouvelle version sort.</li></ul></article>
+        <article class="rel"><div><b>1.1.0<span class="new">Nouveau</span></b><time datetime="2026-12-07">7 décembre 2026</time></div><ul><li>D&#233;tection automatique du clavier au lancement : son mod&#232;le s&#39;affiche en haut de l&#39;app.</li><li>Bouton &#171; Rechercher mon clavier &#187; pour relancer la d&#233;tection, aussi dans R&#233;glages, sur la pastille d&#39;&#233;tat et dans le menu de l&#39;ic&#244;ne.</li><li>Mode compatible pour les autres claviers Akko et MonsGeek : &#233;clairage, profils et taux de rafra&#238;chissement.</li><li>Si ton clavier est d&#39;une autre marque, KeyLab affiche son nom et indique qu&#39;il n&#39;est pas pris en charge.</li></ul></article>
+        <article class="rel"><div><b>1.0.0</b><time datetime="2026-12-07">7 décembre 2026</time></div><ul><li>Premi&#232;re version : &#233;clairage (20 effets), touches HE et Rapid Trigger, remap, macros, profils et taux de rafra&#238;chissement.</li><li>Installeur sans droits administrateur, avec lancement discret au d&#233;marrage.</li><li>Mises &#224; jour int&#233;gr&#233;es : un bouton &#171; Mise &#224; jour &#187; appara&#238;t dans l&#39;app quand une nouvelle version sort.</li></ul></article>
       </div>
     </div>
   </section>
@@ -238,7 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
         <details><summary>KeyLab est-il gratuit ?</summary><p>Oui, entièrement, sans publicité ni compte à créer.</p></details>
         <details><summary>Faut-il laisser l'app ouverte ?</summary><p>Non. L'éclairage, les réglages HE, le remap et les macros sont enregistrés dans le clavier : ils marchent app fermée, et même sur un autre PC.</p></details>
         <details><summary>Est-ce autorisé dans les jeux compétitifs ?</summary><p>KeyLab règle seulement ton clavier, comme le logiciel du fabricant. Il ne propose volontairement pas le Snap Tap, refusé par certains jeux compétitifs. Le Rapid Trigger est un réglage standard des claviers à effet Hall, mais vérifie toujours le règlement de ton jeu ou de ton tournoi.</p></details>
-        <details><summary>Le clavier n'est pas détecté</summary><p>Branche-le en USB avec son câble, puis attends quelques secondes : KeyLab le cherche en continu. Ferme aussi le logiciel Akko s'il est ouvert, pour éviter que les deux se gênent.</p></details>
+        <details><summary>Le clavier n'est pas détecté</summary><p>Branche-le en USB avec son câble : KeyLab le cherche au lancement puis en continu, sans avoir à redémarrer l'app. Tu peux aussi relancer la recherche avec le bouton « Rechercher mon clavier », ou en cliquant sur la pastille d'état en haut. S'il est d'une autre marque, son nom s'affiche avec la mention « non pris en charge ». Ferme aussi le logiciel Akko s'il est ouvert, pour éviter que les deux se gênent.</p></details>
         <details><summary>Comment mettre à jour ?</summary><p>L'app vérifie au lancement si une nouvelle version existe. Si oui, un bouton « Mise à jour » apparaît en haut : elle se télécharge, s'installe et se relance toute seule, en gardant tes réglages.</p></details>
         <details><summary>Comment désinstaller ?</summary><p>Paramètres de Windows › Applications › Applications installées › KeyLab › Désinstaller. Les réglages enregistrés dans le clavier restent en place.</p></details>
       </div>
@@ -248,7 +249,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   <section class="band end">
     <div class="wrap">
       <h2>Prêt à régler ton clavier ?</h2>
-      <p class="lead">Version 1.0.0, publiée le 7 décembre 2026.</p>
+      <p class="lead">Version 1.1.0, publiée le 7 décembre 2026.</p>
       <a class="btn" href="https://github.com/Kosoyo/keylab/releases/latest/download/KeyLab-Setup.exe"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v8M3.5 6 7 9.5 10.5 6M1.5 12.5h11"/></svg>Télécharger KeyLab</a>
     </div>
   </section>

@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KeyLab · l'app de l'Akko TAC75 HE</title>
-<meta name="description" content="App Windows gratuite pour l'éclairage, les touches à effet Hall, le Rapid Trigger, le remap et les macros de l'Akko TAC75 HE.">
+<title>KeyLab · remap et macros pour tous les claviers</title>
+<meta name="description" content="App Windows gratuite pour remapper les touches, créer des macros et tester n'importe quel clavier, quelle que soit sa marque : gamer, de bureau ou de portable, filaire ou sans fil.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE page produit d'un utilitaire Windows pour un clavier gamer à effet Hall
+/* VOICE page produit d'un utilitaire Windows pour tous les claviers, toutes marques
    IDEA un bureau de nuit éclairé par le rétroéclairage du clavier : fond noir, une lueur rose-violet-cyan sous le produit
    PICTURE les vraies fenêtres de l'app, grandes, posées sur leur lueur
    COLOUR noir #0b0c10, encre #f2f4f8, violet #8b5cff de l'app ; dégradé rose → violet → cyan réservé aux lueurs
    TYPE Sora 700 pour les titres, Inter pour le texte
-   LAYOUT titre centré + capture ; puis bandes pleine largeur alternant texte et capture ; une colonne sous 900px */
+   LAYOUT titre centré + marques + capture ; puis bandes pleine largeur alternant texte et capture ; une colonne sous 900px */
 :root{color-scheme:dark;--bg:#0b0c10;--panel:#111318;--line:#1e2129;--ink:#f2f4f8;--mute:#9aa0b1;--dim:#6b7183;--acc:#8b5cff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -23,7 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe U
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:Sora,"Segoe UI",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,6vw,62px)}
+h1{font-size:clamp(36px,6vw,64px)}
 h2{font-size:clamp(28px,4vw,40px)}
 h3{font-size:18px;line-height:1.3}
 p{margin:0}
@@ -31,6 +31,7 @@ p{margin:0}
 .band{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
 .lead{color:var(--mute);font-size:17px;max-width:60ch}
 .kicker{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#b9a2ff;margin-bottom:12px}
+.grad{background:linear-gradient(90deg,#ff3b8f,#8b5cff 55%,#00c7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:700;text-decoration:none}
@@ -45,17 +46,23 @@ p{margin:0}
 .btn:hover svg{transform:translateY(2px)}
 .btn.small{min-height:38px;padding:0 14px;border-radius:10px;font-size:14px}
 .hero{padding:clamp(40px,6vw,80px) 0 0;text-align:center}
-.hero h1{max-width:15ch;margin:0 auto}
-.hero .lead{margin:18px auto 0}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:#ddd2ff;background:#17132a;border:1px solid #2f2755;border-radius:999px;padding:7px 16px;margin-bottom:24px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.hero h1{max-width:16ch;margin:0 auto}
+.hero .lead{margin:20px auto 0}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px;margin-top:30px}
 .meta{color:var(--dim);font-size:14px}
-.stage{position:relative;margin:clamp(40px,6vw,64px) auto 0;max-width:1060px}
+.brands{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:40px}
+.brands .chips{justify-content:center;max-width:820px}
+.brands .chips li.all{background:#1d1830;border-color:#2f2755;color:#ddd2ff;font-weight:600}
+.stage{position:relative;margin:clamp(40px,6vw,60px) auto 0;max-width:1060px}
 .stage::before,.pic::before{content:"";position:absolute;inset:14% 8% -4%;background:conic-gradient(from 210deg,#ff3b8f,#8b5cff,#00c7ff,#8b5cff,#ff3b8f);filter:blur(72px);opacity:.45;border-radius:50%}
 .shot{position:relative;border-radius:14px;border:1px solid #262a33;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.grid4,.grid3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .tile p{color:var(--mute);font-size:15px;margin-top:6px}
-.tile .num{font-family:Sora,sans-serif;font-weight:700;font-size:30px;line-height:1;margin-bottom:12px;background:linear-gradient(90deg,#ff3b8f,#8b5cff 55%,#00c7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile .num{display:inline-block;font-family:Sora,sans-serif;font-weight:700;font-size:30px;line-height:1.1;margin-bottom:10px}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,64px);align-items:center}
 .split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .split.rev .pic{order:-1}
@@ -64,6 +71,12 @@ p{margin:0}
 .ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;color:var(--mute)}
 .ticks li::before{content:"";width:22px;height:22px;border-radius:50%;margin-top:1px;background:#1d1830 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='%23b9a2ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .ticks b{color:var(--ink);font-weight:600}
+.compat{text-align:center}
+.compat h2{font-size:clamp(32px,5vw,52px);max-width:18ch;margin:0 auto}
+.compat .lead{margin:18px auto 0}
+.compat .tile{text-align:left}
+.bonus{margin:22px auto 0;max-width:820px;color:var(--mute);font-size:15px;background:var(--panel);border:1px dashed #2a2e38;border-radius:14px;padding:14px 18px}
+.bonus b{color:var(--ink);font-weight:600}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:40px}
 .feat{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
 .ico{width:44px;height:44px;border-radius:12px;background:#1a1d25;display:grid;place-items:center}
@@ -97,7 +110,7 @@ details p{color:var(--mute);padding-bottom:18px;margin-top:-4px}
 .end .lead{margin:14px auto 28px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-@media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split .pic,.split.rev .pic{order:0}.links{display:none}.nav .btn{margin-left:auto}.card{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split .pic,.split.rev .pic{order:0}.links{display:none}.nav .btn{margin-left:auto}.card{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.feats,.steps{grid-template-columns:minmax(0,1fr)}.rel{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media (max-width:440px){.grid4{grid-template-columns:minmax(0,1fr)}.nav .btn span{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn svg{transition:none}}
@@ -108,7 +121,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   <div class="wrap">
     <a class="brand" href="#"><img src="icon.png" alt="" width="28" height="28">KeyLab</a>
     <nav class="links" aria-label="Sections">
-      <a href="#eclairage">Éclairage</a><a href="#he">Touches HE</a><a href="#remap">Remap &amp; macros</a><a href="#installation">Installation</a><a href="#nouveautes">Nouveautés</a><a href="#faq">Questions</a>
+      <a href="#compatibilite">Tous les claviers</a><a href="#remap">Remap</a><a href="#macros">Macros</a><a href="#installation">Installation</a><a href="#faq">Questions</a>
     </nav>
     <a class="btn small" href="https://github.com/Kosoyo/keylab/releases/latest/download/KeyLab-Setup.exe"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v8M3.5 6 7 9.5 10.5 6M1.5 12.5h11"/></svg><span>Télécharger</span></a>
   </div>
@@ -117,13 +130,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Ton Akko TAC75&nbsp;HE, réglé au millimètre</h1>
-      <p class="lead">KeyLab est une app Windows gratuite pour l'éclairage, les touches à effet Hall, le remap et les macros de ton clavier. Tout est enregistré dans le clavier : ça marche même app fermée.</p>
+      <span class="badge">Compatible avec tous les claviers</span>
+      <h1>Tous les claviers, <span class="grad">réglés à ta façon</span></h1>
+      <p class="lead">KeyLab est une app Windows gratuite pour remapper les touches, créer des macros et tester ton clavier. Gamer, de bureau ou de portable, filaire ou sans fil : quelle que soit la marque, ça marche.</p>
       <div class="cta">
         <a class="btn" href="https://github.com/Kosoyo/keylab/releases/latest/download/KeyLab-Setup.exe"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v8M3.5 6 7 9.5 10.5 6M1.5 12.5h11"/></svg>Télécharger pour Windows</a>
-        <span class="meta">Version 1.1.0 · 7 décembre 2026 · Windows 10 et 11 · 0,2 Mo</span>
+        <span class="meta">Version 1.2.0 · 7 décembre 2026 · Windows 10 et 11 · 0,3 Mo</span>
       </div>
-      <div class="stage"><img class="shot" src="screenshot.png" width="1120" height="940" alt="La fenêtre de KeyLab : le clavier en aperçu, la liste des 20 effets d'éclairage, la roue de couleur et les réglages de luminosité et de vitesse"></div>
+      <div class="brands">
+        <span class="meta">Marche avec ton clavier, quelle que soit sa marque</span>
+        <ul class="chips" aria-label="Exemples de marques compatibles">
+          <li>Logitech</li><li>Razer</li><li>Corsair</li><li>SteelSeries</li><li>HyperX</li><li>Keychron</li><li>Asus</li><li>Cherry</li><li>Akko</li><li>MonsGeek</li><li>HP</li><li>Dell</li><li>Lenovo</li><li>Clavier de portable</li><li class="all">Et tous les autres</li>
+        </ul>
+      </div>
+      <div class="stage"><img class="shot" src="universal.png" width="1120" height="940" alt="La fenêtre de KeyLab : un clavier complet à l'écran, la touche Verr. Maj remappée en Ctrl, F1 en volume et F5 en macro"></div>
+    </div>
+  </section>
+
+  <section class="band compat" id="compatibilite">
+    <div class="wrap">
+      <span class="kicker">Compatibilité</span>
+      <h2>Si Windows voit ton clavier, KeyLab aussi</h2>
+      <p class="lead">Pas de liste de modèles à vérifier : KeyLab lit les touches comme Windows les reçoit, puis les remplace avant qu'elles n'arrivent dans tes apps et tes jeux. La marque n'a aucune importance.</p>
+      <div class="grid3">
+        <div class="tile"><h3>Gamer, bureau ou portable</h3><p>Mécanique, à membrane, magnétique, ou le clavier intégré de ton PC portable.</p></div>
+        <div class="tile"><h3>Filaire ou sans fil</h3><p>USB, Bluetooth ou dongle sans fil : peu importe comment il est branché.</p></div>
+        <div class="tile"><h3>ANSI ou ISO</h3><p>Un clavier complet à l'écran, pavé numérique compris, avec la grande touche Entrée en ISO.</p></div>
+      </div>
+      <p class="bonus"><b>Bonus Akko et MonsGeek</b> : sur ces claviers, KeyLab règle aussi l'éclairage, les profils, le taux de rafraîchissement et, sur les modèles compatibles, les touches à effet Hall.</p>
     </div>
   </section>
 
@@ -131,60 +165,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div class="wrap">
       <h2>Tout ton clavier, dans une seule fenêtre</h2>
       <div class="grid4">
-        <div class="tile"><div class="num">20</div><h3>Effets d'éclairage</h3><p>De la couleur fixe aux vagues, à la pluie et aux feux d'artifice.</p></div>
-        <div class="tile"><div class="num">90</div><h3>Touches réglables</h3><p>Activation, relâchement et Rapid Trigger, touche par touche.</p></div>
-        <div class="tile"><div class="num">16</div><h3>Macros</h3><p>Enregistrées au clavier, stockées dans le clavier lui-même.</p></div>
-        <div class="tile"><div class="num">8000&nbsp;Hz</div><h3>Rafraîchissement</h3><p>La latence la plus basse que permet le clavier, ou moins si tu préfères.</p></div>
+        <div class="tile"><div class="num grad">Toutes</div><h3>Les marques</h3><p>Remap, macros et test des touches marchent avec n'importe quel clavier.</p></div>
+        <div class="tile"><div class="num grad">16</div><h3>Macros</h3><p>Enregistrées en tapant ta séquence, jouées une fois, en maintien ou en bascule.</p></div>
+        <div class="tile"><div class="num grad">1&nbsp;clic</div><h3>Pour tout mettre en pause</h3><p>Dans l'app ou depuis l'icône près de l'horloge.</p></div>
+        <div class="tile"><div class="num grad">0&nbsp;€</div><h3>Gratuit</h3><p>Sans publicité, sans compte, sans droits administrateur.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="band" id="eclairage">
-    <div class="wrap split">
-      <div>
-        <span class="kicker">Éclairage</span>
-        <h2>La lumière que tu veux, touche après touche</h2>
-        <p class="lead" style="margin-top:14px">L'aperçu en haut de l'app montre l'effet avant même que le clavier ne change.</p>
-        <ul class="ticks">
-          <li><span><b>20 effets</b> : fixe, respiration, néon, vague, réactif, laser, météores…</span></li>
-          <li><span><b>Roue de couleur</b>, 10 pastilles prêtes et code hexadécimal.</span></li>
-          <li><span><b>Luminosité et vitesse</b> réglables, ou un arc-en-ciel qui défile.</span></li>
-        </ul>
-      </div>
-      <div class="pic"><img class="shot" src="screenshot.png" width="1120" height="940" alt="Onglet Éclairage de KeyLab : effets, roue de couleur et pastilles"></div>
-    </div>
-  </section>
-
-  <section class="band" id="he">
-    <div class="wrap split rev">
-      <div>
-        <span class="kicker">Touches HE</span>
-        <h2>Chaque touche réagit exactement quand tu veux</h2>
-        <p class="lead" style="margin-top:14px">Les switchs magnétiques mesurent la course en continu. KeyLab te laisse choisir où elle compte.</p>
-        <ul class="ticks">
-          <li><span><b>Point d'activation</b> et <b>point de relâchement</b> séparés, avec zone morte en fond de course.</span></li>
-          <li><span><b>Rapid Trigger</b> : la touche se réactive dès qu'elle remonte un peu, avec sensibilité à l'appui et au relâchement.</span></li>
-          <li><span><b>Sélection rapide</b> : toutes les touches, les touches de jeu ou les lettres en un clic, ou glisse sur le clavier.</span></li>
-          <li><span><b>Test de course en direct</b> : vois chaque touche s'enfoncer en temps réel.</span></li>
-        </ul>
-      </div>
-      <div class="pic"><img class="shot" src="he.png" width="1120" height="940" loading="lazy" alt="Onglet Touches HE de KeyLab : point d'activation, relâchement, zone morte et Rapid Trigger"></div>
     </div>
   </section>
 
   <section class="band" id="remap">
     <div class="wrap split">
       <div>
-        <span class="kicker">Remap &amp; macros</span>
+        <span class="kicker">Remap · tous les claviers</span>
         <h2>Chaque touche fait ce que tu décides</h2>
-        <p class="lead" style="margin-top:14px">Clique une touche sur le clavier à l'écran, choisis sa nouvelle action, c'est enregistré.</p>
+        <p class="lead" style="margin-top:14px">Clique une touche sur le clavier à l'écran, ou appuie simplement dessus, puis choisis sa nouvelle action.</p>
         <ul class="ticks">
           <li><span><b>N'importe quelle touche</b>, avec Ctrl, Maj, Alt ou Win si tu veux un raccourci.</span></li>
-          <li><span><b>Multimédia et Windows</b> (volume, lecture…), <b>boutons de souris</b>, ou touche désactivée.</span></li>
-          <li><span><b>16 macros</b> enregistrées en tapant ta séquence, jouées une fois, en maintien ou en bascule.</span></li>
+          <li><span><b>Multimédia</b> : volume, muet, lecture, piste suivante ou précédente.</span></li>
+          <li><span><b>Boutons de souris</b> sur une touche du clavier.</span></li>
+          <li><span><b>Touche désactivée</b>, comme Verr. Maj ou Win en pleine partie.</span></li>
         </ul>
       </div>
-      <div class="pic"><img class="shot" src="remap.png" width="1120" height="940" loading="lazy" alt="Onglet Remap et macros de KeyLab : choix de la nouvelle action et liste des macros"></div>
+      <div class="pic"><img class="shot" src="media.png" width="1120" height="940" loading="lazy" alt="KeyLab : la touche F1 remappée en Volume +, choisi dans la liste Multimédia et Windows"></div>
+    </div>
+  </section>
+
+  <section class="band" id="macros">
+    <div class="wrap split rev">
+      <div>
+        <span class="kicker">Macros · tous les claviers</span>
+        <h2>Une séquence entière sur une seule touche</h2>
+        <p class="lead" style="margin-top:14px">Clique sur Enregistrer, tape ta séquence, puis assigne-la à la touche de ton choix.</p>
+        <ul class="ticks">
+          <li><span><b>16 macros</b>, avec les délais que tu as tapés ou des délais fixes de 10&nbsp;ms.</span></li>
+          <li><span><b>Une fois</b>, <b>en maintien</b> tant que la touche est enfoncée, ou <b>en bascule</b>.</span></li>
+          <li><span><b>Pause en un clic</b>, dans l'app ou depuis l'icône près de l'horloge.</span></li>
+        </ul>
+      </div>
+      <div class="pic"><img class="shot" src="macros.png" width="1120" height="940" loading="lazy" alt="KeyLab : la touche F5 lance la macro « GG en jeu », enregistrée en tapant la séquence"></div>
     </div>
   </section>
 
@@ -192,8 +210,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div class="wrap">
       <h2>Et aussi</h2>
       <div class="feats">
-        <div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#ff3b8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="16" height="14" rx="3"/><path d="M7 9h8M7 13h5"/></svg></div>
-          <div><h3>4 profils</h3><p>Chacun garde son éclairage, ses réglages HE et ses touches. Change aussi avec Fn&nbsp;+&nbsp;F9…F12.</p></div></div>
+        <div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#ff3b8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="18" height="12" rx="3"/><path d="M6 9h1M10.5 9h1M15 9h1M7 13h8"/></svg></div>
+          <div><h3>Test des touches</h3><p>Chaque touche s'allume à l'écran quand tu l'enfonces, puis garde une lueur : idéal pour vérifier un clavier neuf ou d'occasion.</p></div></div>
         <div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#8b5cff" stroke-width="2" stroke-linecap="round"><path d="M11 3v8l5 3"/><circle cx="11" cy="11" r="8.5"/></svg></div>
           <div><h3>Discret au démarrage</h3><p>KeyLab peut se lancer avec Windows, rangé près de l'horloge.</p></div></div>
         <div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#00c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11a7 7 0 1 1-2.1-5M18 3v4h-4"/></svg></div>
@@ -202,8 +220,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <div class="card">
         <div>
           <span class="tag">Détection automatique</span>
-          <h3>Ton clavier, reconnu au lancement</h3>
-          <p>KeyLab détecte tout seul le clavier branché en USB. Sur l'<b>Akko TAC75 HE</b>, tout se règle (ANSI ou ISO). Sur les autres claviers Akko et MonsGeek, le mode compatible gère l'éclairage, les profils et le taux de rafraîchissement. Un clavier d'une autre marque est nommé, mais pas pris en charge.</p>
+          <h3>Branche n'importe quel clavier, KeyLab s'adapte</h3>
+          <p>KeyLab reconnaît le clavier branché, sans redémarrer, et n'affiche que ce qu'il sait faire. Change de clavier quand tu veux.</p>
         </div>
         <ul class="chips"><li>Windows 10</li><li>Windows 11</li><li>Sans compte</li><li>Sans droits admin</li></ul>
       </div>
@@ -216,7 +234,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <ol class="steps">
         <li><h3>Télécharge l'installeur</h3><p>Le fichier KeyLab-Setup.exe est très léger. Pas besoin d'être administrateur.</p></li>
         <li><h3>Lance-le</h3><p>Choisis le raccourci sur le bureau et le lancement au démarrage, puis clique sur Installer.</p></li>
-        <li><h3>Branche ton clavier</h3><p>KeyLab le détecte tout seul et lit ses réglages actuels.</p></li>
+        <li><h3>Utilise ton clavier</h3><p>N'importe lequel : KeyLab le reconnaît tout seul, quelle que soit sa marque.</p></li>
       </ol>
       <p class="warn">L'app n'est pas signée numériquement, donc Windows peut afficher « Windows a protégé votre ordinateur ». Clique sur « Informations complémentaires », puis sur « Exécuter quand même ». Ton navigateur peut aussi demander de confirmer le téléchargement.</p>
     </div>
@@ -226,7 +244,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div class="wrap">
       <h2>Nouveautés</h2>
       <div class="log">
-        <article class="rel"><div><b>1.1.0<span class="new">Nouveau</span></b><time datetime="2026-12-07">7 décembre 2026</time></div><ul><li>D&#233;tection automatique du clavier au lancement : son mod&#232;le s&#39;affiche en haut de l&#39;app.</li><li>Bouton &#171; Rechercher mon clavier &#187; pour relancer la d&#233;tection, aussi dans R&#233;glages, sur la pastille d&#39;&#233;tat et dans le menu de l&#39;ic&#244;ne.</li><li>Mode compatible pour les autres claviers Akko et MonsGeek : &#233;clairage, profils et taux de rafra&#238;chissement.</li><li>Si ton clavier est d&#39;une autre marque, KeyLab affiche son nom et indique qu&#39;il n&#39;est pas pris en charge.</li></ul></article>
+        <article class="rel"><div><b>1.2.0<span class="new">Nouveau</span></b><time datetime="2026-12-07">7 décembre 2026</time></div><ul><li>KeyLab marche maintenant avec tous les claviers, quelle que soit la marque : remap des touches, 16 macros et test des touches.</li><li>Le remap et les macros sont g&#233;r&#233;s par KeyLab : ils marchent tant que l&#39;app tourne, m&#234;me r&#233;duite pr&#232;s de l&#39;horloge, et se mettent en pause d&#39;un clic.</li><li>Clavier complet affich&#233; (pav&#233; num&#233;rique compris, ANSI ou ISO) : clique sur une touche ou appuie dessus pour la choisir.</li><li>L&#39;app ne montre que ce que ton clavier sait faire ; sur les claviers Akko et MonsGeek, l&#39;&#233;clairage, les profils et le taux de rafra&#238;chissement restent r&#233;glables.</li><li>D&#233;tection du clavier plus rapide.</li></ul></article>
+        <article class="rel"><div><b>1.1.0</b><time datetime="2026-12-07">7 décembre 2026</time></div><ul><li>D&#233;tection automatique du clavier au lancement : son mod&#232;le s&#39;affiche en haut de l&#39;app.</li><li>Bouton &#171; Rechercher mon clavier &#187; pour relancer la d&#233;tection, aussi dans R&#233;glages, sur la pastille d&#39;&#233;tat et dans le menu de l&#39;ic&#244;ne.</li><li>Mode compatible pour les autres claviers Akko et MonsGeek : &#233;clairage, profils et taux de rafra&#238;chissement.</li><li>Le nom de ton clavier s&#39;affiche en haut de l&#39;app, quelle que soit sa marque.</li></ul></article>
         <article class="rel"><div><b>1.0.0</b><time datetime="2026-12-07">7 décembre 2026</time></div><ul><li>Premi&#232;re version : &#233;clairage (20 effets), touches HE et Rapid Trigger, remap, macros, profils et taux de rafra&#238;chissement.</li><li>Installeur sans droits administrateur, avec lancement discret au d&#233;marrage.</li><li>Mises &#224; jour int&#233;gr&#233;es : un bouton &#171; Mise &#224; jour &#187; appara&#238;t dans l&#39;app quand une nouvelle version sort.</li></ul></article>
       </div>
     </div>
@@ -236,12 +255,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div class="wrap">
       <h2>Questions fréquentes</h2>
       <div class="faq">
+        <details><summary>Est-ce que ça marche avec mon clavier ?</summary><p>Oui. KeyLab marche avec tous les claviers que Windows reconnaît, quelle que soit la marque : Logitech, Razer, Corsair, Keychron, HP, Dell, clavier de portable… filaire, Bluetooth ou sans fil. Le remap, les macros et le test des touches ne dépendent pas du modèle.</p></details>
         <details><summary>KeyLab est-il gratuit ?</summary><p>Oui, entièrement, sans publicité ni compte à créer.</p></details>
-        <details><summary>Faut-il laisser l'app ouverte ?</summary><p>Non. L'éclairage, les réglages HE, le remap et les macros sont enregistrés dans le clavier : ils marchent app fermée, et même sur un autre PC.</p></details>
-        <details><summary>Est-ce autorisé dans les jeux compétitifs ?</summary><p>KeyLab règle seulement ton clavier, comme le logiciel du fabricant. Il ne propose volontairement pas le Snap Tap, refusé par certains jeux compétitifs. Le Rapid Trigger est un réglage standard des claviers à effet Hall, mais vérifie toujours le règlement de ton jeu ou de ton tournoi.</p></details>
-        <details><summary>Le clavier n'est pas détecté</summary><p>Branche-le en USB avec son câble : KeyLab le cherche au lancement puis en continu, sans avoir à redémarrer l'app. Tu peux aussi relancer la recherche avec le bouton « Rechercher mon clavier », ou en cliquant sur la pastille d'état en haut. S'il est d'une autre marque, son nom s'affiche avec la mention « non pris en charge ». Ferme aussi le logiciel Akko s'il est ouvert, pour éviter que les deux se gênent.</p></details>
+        <details><summary>Et les touches spéciales de mon clavier ?</summary><p>La touche Fn et les touches programmées dans le logiciel du fabricant sont gérées par le clavier lui-même : Windows ne les voit pas, donc KeyLab non plus. Toutes les autres touches se remappent.</p></details>
+        <details><summary>Et l'éclairage RGB ?</summary><p>Garde le logiciel du fabricant pour l'éclairage : il peut tourner en même temps que KeyLab. Sur les claviers Akko et MonsGeek branchés en USB, KeyLab règle aussi l'éclairage, les profils et le taux de rafraîchissement.</p></details>
+        <details><summary>Faut-il laisser l'app ouverte ?</summary><p>Oui : le remap et les macros marchent tant que KeyLab tourne, même réduit près de l'horloge, et il peut se lancer avec Windows. Le bouton « Remap KeyLab actif » ou l'icône près de l'horloge mettent tout en pause.</p></details>
+        <details><summary>Est-ce autorisé dans les jeux compétitifs ?</summary><p>KeyLab ne propose volontairement pas le Snap Tap, refusé par certains jeux compétitifs. Certains jeux et tournois interdisent les macros : vérifie toujours leur règlement.</p></details>
+        <details><summary>Le remap ne marche pas dans une app</summary><p>Les apps lancées en administrateur, comme le Gestionnaire des tâches, refusent les touches envoyées par les autres apps : c'est une protection de Windows. Le remap marche partout ailleurs.</p></details>
         <details><summary>Comment mettre à jour ?</summary><p>L'app vérifie au lancement si une nouvelle version existe. Si oui, un bouton « Mise à jour » apparaît en haut : elle se télécharge, s'installe et se relance toute seule, en gardant tes réglages.</p></details>
-        <details><summary>Comment désinstaller ?</summary><p>Paramètres de Windows › Applications › Applications installées › KeyLab › Désinstaller. Les réglages enregistrés dans le clavier restent en place.</p></details>
+        <details><summary>Comment désinstaller ?</summary><p>Paramètres de Windows › Applications › Applications installées › KeyLab › Désinstaller. Le remap et les macros gérés par KeyLab s'arrêtent avec lui.</p></details>
       </div>
     </div>
   </section>
@@ -249,7 +271,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   <section class="band end">
     <div class="wrap">
       <h2>Prêt à régler ton clavier ?</h2>
-      <p class="lead">Version 1.1.0, publiée le 7 décembre 2026.</p>
+      <p class="lead">Gratuit, pour tous les claviers. Version 1.2.0, publiée le 7 décembre 2026.</p>
       <a class="btn" href="https://github.com/Kosoyo/keylab/releases/latest/download/KeyLab-Setup.exe"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v8M3.5 6 7 9.5 10.5 6M1.5 12.5h11"/></svg>Télécharger KeyLab</a>
     </div>
   </section>
@@ -257,7 +279,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span>KeyLab · app Windows gratuite · non affiliée à Akko</span>
+    <span>KeyLab · app Windows gratuite pour tous les claviers · non affiliée aux marques citées</span>
     <span><a href="https://github.com/Kosoyo/keylab/releases">Toutes les versions</a></span>
   </div>
 </footer>

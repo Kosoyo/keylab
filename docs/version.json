@@ -1,12 +1,8 @@
 {
-    "version":  "1.3.0",
+    "version":  "1.3.1",
     "date":  "2026-12-08",
-    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.3.0/KeyLab-Setup.exe",
+    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.3.1/KeyLab-Setup.exe",
     "notes":  [
-                  "Nouvel onglet Périphériques : tes souris, claviers et ventilateurs (contrôleurs RGB USB compris), avec marque, connexion, batterie et état.",
-                  "La liste se met à jour toute seule quand tu branches ou débranches un appareil, et s\u0027exporte en fichier texte.",
-                  "Profils repensés : au premier lancement, tu crées ton propre profil. Tu peux ensuite en ajouter, les renommer ou les supprimer (jusqu\u0027à 4).",
-                  "Luminosité réglable au pour cent près (de 1 à 100 %), à la souris ou à la molette, sur les claviers Akko et MonsGeek.",
-                  "Pour les effets multicolores (arc-en-ciel, néon), le clavier garde ses 4 paliers : l\u0027app l\u0027indique sous le curseur."
+                  "Correction : sur certains claviers, l\u0027interrupteur Arc-en-ciel faisait l\u0027inverse (une seule couleur quand il était activé). KeyLab utilise maintenant le bon réglage pour chaque modèle."
               ]
 }

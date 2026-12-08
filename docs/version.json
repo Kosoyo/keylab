@@ -1,12 +1,12 @@
 {
-    "version":  "1.2.0",
-    "date":  "2026-12-07",
-    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.2.0/KeyLab-Setup.exe",
+    "version":  "1.3.0",
+    "date":  "2026-12-08",
+    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.3.0/KeyLab-Setup.exe",
     "notes":  [
-                  "KeyLab marche maintenant avec tous les claviers, quelle que soit la marque : remap des touches, 16 macros et test des touches.",
-                  "Le remap et les macros sont gérés par KeyLab : ils marchent tant que l\u0027app tourne, même réduite près de l\u0027horloge, et se mettent en pause d\u0027un clic.",
-                  "Clavier complet affiché (pavé numérique compris, ANSI ou ISO) : clique sur une touche ou appuie dessus pour la choisir.",
-                  "L\u0027app ne montre que ce que ton clavier sait faire ; sur les claviers Akko et MonsGeek, l\u0027éclairage, les profils et le taux de rafraîchissement restent réglables.",
-                  "Détection du clavier plus rapide."
+                  "Nouvel onglet Périphériques : tes souris, claviers et ventilateurs (contrôleurs RGB USB compris), avec marque, connexion, batterie et état.",
+                  "La liste se met à jour toute seule quand tu branches ou débranches un appareil, et s\u0027exporte en fichier texte.",
+                  "Profils repensés : au premier lancement, tu crées ton propre profil. Tu peux ensuite en ajouter, les renommer ou les supprimer (jusqu\u0027à 4).",
+                  "Luminosité réglable au pour cent près (de 1 à 100 %), à la souris ou à la molette, sur les claviers Akko et MonsGeek.",
+                  "Pour les effets multicolores (arc-en-ciel, néon), le clavier garde ses 4 paliers : l\u0027app l\u0027indique sous le curseur."
               ]
 }

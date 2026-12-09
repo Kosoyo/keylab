@@ -1,8 +1,11 @@
 {
-    "version":  "1.3.2",
+    "version":  "1.3.3",
     "date":  "2026-12-08",
-    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.3.2/KeyLab-Setup.exe",
+    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.3.3/KeyLab-Setup.exe",
+    "sha256":  "7042697c35b5e76557a94b64c9b9c6c66d8269c14a0328cb192fe892a0fa23bd",
+    "sig":  "qG9gA9rojVPAH0LgGkylQGpb4PbNxm35Nv1OqMLTSthoj4bqgc1SXCM4E2xhPHEtabov1km52Pu9AjaqORF6yLQqTjP81e0RAJqVdNmLvD/zF8HV7lqzkDS6/4KDAsjiUCABHnm+R6SH1ig7Ytj/b05s9lFQa9R59UQmRjRONWNwQIDe1U6034I0Is4TanOk6JK3G9MohRD2wSzBLVz5a5cK80IBzmcjswa7jMnlrdGOnEa6YaNNHoT0psMm1mlmvZJT57dxANXKGl6k0E9e/SBzdr2a9cR92VNruNv5pztup5AkVvLgCRt3PVl60itngnYBk5eEppBnwrNod09wfua4ZxUf+snuWV5HoFeXa0gg/I/RukenYT/i9Gkp5+JrB9zk5ZFaGaamQGZ9zc7uTul893YlkRCNJHjOY4qewvc1tcv6px++hkSeAyHf/mJXaTvDVohoUSjTC2NY4PDbHN5S4VoM4PLbaF/3jMyyU4Y85QNRpISeS++0Owf2uZBj",
     "notes":  [
-                  "Correction : le bouton « Éteint » de l\u0027éclairage n\u0027éteignait pas le clavier sur certains modèles. Il éteint maintenant les LED sur tous les claviers, et l\u0027effet choisi ensuite se rallume à la luminosité d\u0027avant."
+                  "Éclairage simplifié : le bouton « Éteint » et l\u0027arc-en-ciel (l\u0027effet et l\u0027interrupteur) sont retirés. Pour éteindre les LED, mets la luminosité à 0.",
+                  "Sécurité : les mises à jour sont désormais signées et vérifiées avant installation, et le site est mieux protégé."
               ]
 }

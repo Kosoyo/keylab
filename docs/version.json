@@ -1,11 +1,13 @@
 {
-    "version":  "1.3.3",
-    "date":  "2026-12-08",
-    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.3.3/KeyLab-Setup.exe",
-    "sha256":  "7042697c35b5e76557a94b64c9b9c6c66d8269c14a0328cb192fe892a0fa23bd",
-    "sig":  "qG9gA9rojVPAH0LgGkylQGpb4PbNxm35Nv1OqMLTSthoj4bqgc1SXCM4E2xhPHEtabov1km52Pu9AjaqORF6yLQqTjP81e0RAJqVdNmLvD/zF8HV7lqzkDS6/4KDAsjiUCABHnm+R6SH1ig7Ytj/b05s9lFQa9R59UQmRjRONWNwQIDe1U6034I0Is4TanOk6JK3G9MohRD2wSzBLVz5a5cK80IBzmcjswa7jMnlrdGOnEa6YaNNHoT0psMm1mlmvZJT57dxANXKGl6k0E9e/SBzdr2a9cR92VNruNv5pztup5AkVvLgCRt3PVl60itngnYBk5eEppBnwrNod09wfua4ZxUf+snuWV5HoFeXa0gg/I/RukenYT/i9Gkp5+JrB9zk5ZFaGaamQGZ9zc7uTul893YlkRCNJHjOY4qewvc1tcv6px++hkSeAyHf/mJXaTvDVohoUSjTC2NY4PDbHN5S4VoM4PLbaF/3jMyyU4Y85QNRpISeS++0Owf2uZBj",
+    "version":  "1.3.4",
+    "date":  "2026-12-10",
+    "url":  "https://github.com/Kosoyo/keylab/releases/download/v1.3.4/KeyLab-Setup.exe",
+    "sha256":  "057cbca7ec2dd80ac6fe812b5c646a0f6b1c09e2e8212c95d850b25fd2f212a5",
+    "sig":  "e/YJuX2tMFIv1M/RgJfzc1eivfs4eT2y2rlHuMfgcy3QcDgTYkR5s/YnRReR2ZUD/HfB/HQ9kK3W3KfmurD7xst2D3Lw7dVtVHUUZVT10nQnnJ+PEnM1cDe7GNmNYNV6llKQEhR7gVuWH+Uq3kJFcZJakLmPi96XCpm4Ghetp0h/gGfaC71SYCXdu9o1SyIDM70LUnOLL1cJAnIKFxlKyAoCuiBJ9Ot1w7r+NQlUnzQRocLRUoVojfAeEt8z+aYa2CYoy2sK8pfrRmK3UKnFUe/cMo8G5jmNsRkYJTEMr1P3oN5O5mTPDN2t5CA80ahJMdK+l2Ddfl0/v9PrQ/bSWEHu+HpjIahwXNBQGYnkkN6DiSV1gaIMzILR4SW44WMJQf7VdKB7fwWswgWozND/l/CYhgIHVFDPvEqu0/oK1Eqmjf4/+lZY9irE0Soys+YT2n4mrNjLjKFZn0naK9XGaKAmdJEF8P+W6RxUzq/ca364/Gj8FatcejJI/rgkRTBu",
     "notes":  [
-                  "Éclairage simplifié : le bouton « Éteint » et l\u0027arc-en-ciel (l\u0027effet et l\u0027interrupteur) sont retirés. Pour éteindre les LED, mets la luminosité à 0.",
-                  "Sécurité : les mises à jour sont désormais signées et vérifiées avant installation, et le site est mieux protégé."
+                  "Périphériques : une souris ou un clavier Bluetooth éteint s\u0027affiche maintenant « Déconnecté » au lieu de « Actif », et KeyLab prévient quand il se connecte ou se déconnecte.",
+                  "Périphériques : les récepteurs sans fil (dongles 2,4 GHz) sont reconnus et affichés en « Sans fil 2,4 GHz ».",
+                  "Périphériques : nouveau bouton « Remapper dans KeyLab » sur la fiche d\u0027un clavier, et les branchements/débranchements simultanés sont tous annoncés.",
+                  "Correction : le bouton pour ouvrir une appli de ventilateurs n\u0027apparaît plus sur les contrôleurs qu\u0027elle ne gère pas."
               ]
 }
